@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rankle Search - PageRank Demo</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="top-nav" aria-label="Site navigation">
+      <a href="#home">Rankle Search</a>
+      <a href="#system">PageRank System</a>
+      <a href="#simulation">Simulation Code</a>
+    </header>
+
+    <main>
+      <section id="home" class="search-home" aria-labelledby="page-title">
+        <h1 id="page-title" class="logo" aria-label="Rankle">
+          <span class="blue">R</span><span class="red">a</span><span class="yellow">n</span><span class="blue">k</span><span class="green">l</span><span class="red">e</span>
+        </h1>
+
+        <form id="searchForm" class="search-form" role="search">
+          <label class="search-box" for="searchInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10.8 4.5a6.3 6.3 0 1 0 0 12.6 6.3 6.3 0 0 0 0-12.6Zm-8.1 6.3a8.1 8.1 0 1 1 14.3 5.2l3.9 3.9-1.8 1.8-3.9-3.9A8.1 8.1 0 0 1 2.7 10.8Z"></path>
+            </svg>
+            <input id="searchInput" type="search" value="best school research websites" autocomplete="off">
+          </label>
+          <div class="search-actions">
+            <button type="submit">Rankle Search</button>
+            <button type="button" id="luckyButton">I'm Feeling Ranked</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="resultsPage" class="results-page is-visible" aria-label="Search results">
+        <div class="results-header">
+          <a class="mini-logo" href="#home" aria-label="Back to Rankle home">
+            <span class="blue">R</span><span class="red">a</span><span class="yellow">n</span><span class="blue">k</span><span class="green">l</span><span class="red">e</span>
+          </a>
+          <form id="topSearchForm" class="top-search" role="search">
+            <label class="search-box compact" for="topSearchInput">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10.8 4.5a6.3 6.3 0 1 0 0 12.6 6.3 6.3 0 0 0 0-12.6Zm-8.1 6.3a8.1 8.1 0 1 1 14.3 5.2l3.9 3.9-1.8 1.8-3.9-3.9A8.1 8.1 0 0 1 2.7 10.8Z"></path>
+              </svg>
+              <input id="topSearchInput" type="search" value="best school research websites" autocomplete="off">
+            </label>
+          </form>
+        </div>
+
+        <nav class="tabs" aria-label="Search categories">
+          <a class="active" href="#results">All</a>
+          <a href="#system">PageRank</a>
+          <a href="#links">Links</a>
+          <a href="#graph">Graph</a>
+          <a href="#simulation">Code</a>
+        </nav>
+
+        <div class="results-layout">
+          <section id="results" class="search-results">
+            <p id="resultStats" class="result-stats"></p>
+            <ol id="resultsList" class="results-list"></ol>
+          </section>
+
+          <aside id="system" class="rank-system" aria-label="PageRank explanation and controls">
+            <section class="system-panel">
+              <p class="eyebrow">Working ranking system</p>
+              <h2>PageRank decides the order</h2>
+              <p>
+                Results are sorted by link authority. A page gets more score when
+                important pages link to it.
+              </p>
+              <div class="formula">
+                PR(A) = (1 - d) / N + d * SUM(PR(T) / L(T))
+              </div>
+              <span class="damping-readout">damping factor: <b id="dampingLabel">0.85</b></span>
+            </section>
+
+            <section class="system-panel controls-panel">
+              <div class="panel-title">
+                <p class="eyebrow">Try it live</p>
+                <h2>Change Links</h2>
+              </div>
+              <label class="field">
+                Damping factor
+                <input id="dampingInput" type="range" min="0.50" max="0.95" value="0.85" step="0.01">
+              </label>
+              <div class="link-editor" aria-label="Create a link">
+                <label class="field">
+                  From page
+                  <select id="fromPage"></select>
+                </label>
+                <label class="field">
+                  To page
+                  <select id="toPage"></select>
+                </label>
+                <button id="addLinkButton" type="button">Add link</button>
+              </div>
+              <button id="resetButton" class="secondary-button" type="button">Reset graph</button>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="graph" class="graph-section" aria-label="PageRank graph">
+        <div class="section-heading">
+          <p class="eyebrow">Behind the search</p>
+          <h2>Mini Web Graph</h2>
+        </div>
+        <div class="graph-wrap">
+          <svg id="graphSvg" viewBox="0 0 720 460" role="img" aria-label="Directed page link graph">
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L0,6 L9,3 z"></path>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+      </section>
+
+      <section class="data-section" aria-label="PageRank data">
+        <div class="data-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Score calculation</p>
+            <h2>Iterations</h2>
+          </div>
+          <div id="iterationTable" class="iteration-table"></div>
+        </div>
+
+        <div id="links" class="data-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Editable web</p>
+            <h2>Current Links</h2>
+          </div>
+          <div id="linksList" class="links-list"></div>
+        </div>
+      </section>
+
+      <section id="simulation" class="simulation-section" aria-label="Interactive PageRank simulation with code">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Interactive system / simulation with code</p>
+            <h2>Run PageRank One Round At A Time</h2>
+          </div>
+          <span id="simulationRound" class="round-pill">Round 0</span>
+        </div>
+
+        <div class="simulation-grid">
+          <div class="simulation-panel">
+            <p>
+              This simulation starts every page with the same score. Each click runs
+              one PageRank iteration and redistributes score through the link graph.
+            </p>
+            <div class="simulation-actions">
+              <button id="stepSimulationButton" type="button">Run one round</button>
+              <button id="autoSimulationButton" type="button">Run 8 rounds</button>
+              <button id="resetSimulationButton" class="secondary-button" type="button">Reset simulation</button>
+            </div>
+            <div id="simulationScores" class="simulation-scores"></div>
+            <div class="simulation-order">
+              <p class="eyebrow">Current ranked order</p>
+              <ol id="simulationOrder"></ol>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-toolbar">
+              <span>Core PageRank JavaScript</span>
+              <button id="copyCodeButton" type="button">Copy code</button>
+            </div>
+            <pre><code id="codeBlock"></code></pre>
+            <p id="codeCopyStatus" class="copy-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
